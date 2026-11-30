@@ -18,7 +18,7 @@ impl EmailContent for OwnerNotificationEmail<'_> {
         format!("Rezervacija od {}", &self.guest_name)
     }
     fn recipients(&self) -> Vec<String> {
-        vec!["valentin.vareskic@gmail.com".to_string()]
+        vec!["mirjana.prgic1@gmail.com".to_string()]
     }
 }
 
