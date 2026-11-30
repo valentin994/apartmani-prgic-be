@@ -21,6 +21,8 @@ jobs:
           script: |
             set -e
 
+            echo "Starting deployment..."
+
             # Verify that the GitHub secret reached the server
             if [ -z "$RESEND_API_KEY" ]; then
               echo "ERROR: RESEND_API_KEY was not forwarded from GitHub Actions"
@@ -29,6 +31,7 @@ jobs:
 
             cd /root/apartmani-prgic-be
 
+            # Pull latest code
             git fetch origin master
             git reset --hard origin/master
 
@@ -38,17 +41,21 @@ jobs:
               --from-literal=RESEND_API_KEY="$RESEND_API_KEY" \
               --dry-run=client -o yaml | kubectl apply -f -
 
-            # Apply deployment configuration
-            kubectl apply -f k8s/deploy.yaml
+            echo "Kubernetes Secret updated."
 
-            # Build image
+            # Build Docker image
             SHA=$(git rev-parse --short HEAD)
+            echo "Building image: apartmani-prgic-be:$SHA"
+
             docker build -t apartmani-prgic-be:$SHA .
 
-            # Import image into k3s
+            # Import image into k3s containerd
             docker save apartmani-prgic-be:$SHA | sudo k3s ctr images import -
 
-            # Update deployment
+            # Apply Kubernetes configuration
+            kubectl apply -f k8s/deploy.yaml
+
+            # Update deployment image
             kubectl set image deployment/apartmani-prgic-be \
               apartmani-prgic-be=apartmani-prgic-be:$SHA \
               -n apartmani-prgic-be
@@ -57,3 +64,5 @@ jobs:
             kubectl rollout status deployment/apartmani-prgic-be \
               -n apartmani-prgic-be \
               --timeout=120s
+
+            echo "Deployment completed successfully!"
