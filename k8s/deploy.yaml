@@ -41,6 +41,12 @@ spec:
           env:
             - name: DATABASE_URL
               value: /data/sqlite.db
+            - name: RESEND_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: apartmani-secrets
+                  key: RESEND_API_KEY
+
           volumeMounts:
             - name: data
               mountPath: /data
