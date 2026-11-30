@@ -7,6 +7,7 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+
     steps:
       - name: Deploy over SSH
         uses: appleboy/ssh-action@v1
@@ -16,18 +17,36 @@ jobs:
           host: ${{ secrets.HETZNER_HOST }}
           username: ${{ secrets.HETZNER_USER }}
           key: ${{ secrets.HETZNER_SSH_KEY }}
+          envs: RESEND_API_KEY
           script: |
             set -e
+
             cd /root/apartmani-prgic-be
+
+            # Update source code
             git fetch origin master
             git reset --hard origin/master
+
+            # Create or update Kubernetes secret
             kubectl create secret generic apartmani-secrets \
               --namespace apartmani-prgic-be \
               --from-literal=RESEND_API_KEY="$RESEND_API_KEY" \
               --dry-run=client -o yaml | kubectl apply -f -
+
+            # Apply Kubernetes configuration
             kubectl apply -f k8s/deploy.yaml
+
+            # Build and import Docker image
             SHA=$(git rev-parse --short HEAD)
             docker build -t apartmani-prgic-be:$SHA .
             docker save apartmani-prgic-be:$SHA | sudo k3s ctr images import -
-            kubectl set image deployment/apartmani-prgic-be apartmani-prgic-be=apartmani-prgic-be:$SHA -n apartmani-prgic-be
-            kubectl rollout status deployment/apartmani-prgic-be -n apartmani-prgic-be --timeout=120s
+
+            # Update deployment image
+            kubectl set image deployment/apartmani-prgic-be \
+              apartmani-prgic-be=apartmani-prgic-be:$SHA \
+              -n apartmani-prgic-be
+
+            # Wait for rollout
+            kubectl rollout status deployment/apartmani-prgic-be \
+              -n apartmani-prgic-be \
+              --timeout=120s
