@@ -3,6 +3,7 @@ pub mod dto;
 pub mod error;
 pub mod handlers;
 pub mod routes;
+pub mod services;
 pub mod state;
 
 use crate::state::AppState;
@@ -23,7 +24,13 @@ pub fn app(state: AppState, session_store: SqliteStore) -> Router {
                 .parse::<HeaderValue>()
                 .unwrap(),
         ])
-        .allow_methods([Method::GET, Method::POST, Method::PUT, Method::PATCH])
+        .allow_methods([
+            Method::GET,
+            Method::POST,
+            Method::PUT,
+            Method::PATCH,
+            Method::DELETE,
+        ])
         .allow_headers([axum::http::header::CONTENT_TYPE])
         .allow_credentials(true);
     let session_layer = SessionManagerLayer::new(session_store);

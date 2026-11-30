@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="{{ language }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        {% if language == "hr" %}
+            Potvrda rezervacije - Villa Prgić
+        {% else if language == "de" %}
+            Reservierungsbestätigung - Villa Prgić
+        {% else %}
+            Reservation Confirmation - Villa Prgić
+        {% endif %}
+    </title>
+</head>
+
+<body style="margin:0; padding:0; background:#f4f3ef; font-family:Arial,Helvetica,sans-serif; color:#333;">
+
+<table width="100%" cellpadding="0" cellspacing="0" role="presentation"
+       style="background:#f4f3ef; padding:32px 12px;">
+<tr>
+<td align="center">
+
+<table width="600" cellpadding="0" cellspacing="0" role="presentation"
+       style="max-width:600px; width:100%; background:#ffffff; border-radius:12px; overflow:hidden;">
+
+    <!-- HEADER -->
+    <tr>
+        <td style="background:#254b45; padding:38px 30px; text-align:center;">
+            <div style="font-size:13px; letter-spacing:4px; color:#d9c9a5; text-transform:uppercase;">
+                Welcome to
+            </div>
+            <div style="font-family:Georgia,serif; font-size:36px; color:#ffffff; margin-top:10px;">
+                Villa Prgić
+            </div>
+            <div style="font-size:13px; color:#e0e8e5; margin-top:10px; letter-spacing:1px;">
+                KANICA · CROATIA
+            </div>
+        </td>
+    </tr>
+
+    <!-- TITLE -->
+    <tr>
+        <td style="padding:36px 36px 15px;">
+            <div style="font-family:Georgia,serif; font-size:27px; color:#254b45;">
+                {% if language == "hr" %}
+                    Potvrda rezervacije
+                {% else if language == "de" %}
+                    Reservierungsbestätigung
+                {% else %}
+                    Reservation Confirmation
+                {% endif %}
+            </div>
+
+            <p style="font-size:15px; line-height:1.7; margin-top:20px;">
+                {% if language == "hr" %}
+                    Poštovani/a {{ guest_name }},
+                    <br><br>
+                    Hvala vam što ste odabrali Villu Prgić!
+                    S veseljem potvrđujemo vašu rezervaciju sa sljedećim detaljima.
+                {% else if language == "de" %}
+                    Sehr geehrte/r {{ guest_name }},
+                    <br><br>
+                    vielen Dank, dass Sie sich für die Villa Prgić entschieden haben!
+                    Wir freuen uns, Ihre Reservierung mit folgenden Details bestätigen zu dürfen.
+                {% else %}
+                    Dear {{ guest_name }},
+                    <br><br>
+                    Thank you for choosing Villa Prgić!
+                    We are delighted to confirm your reservation with the following details.
+                {% endif %}
+            </p>
+        </td>
+    </tr>
+
+    <!-- RESERVATION DETAILS -->
+    <tr>
+        <td style="padding:10px 36px 25px;">
+            <table width="100%" cellpadding="0" cellspacing="0" role="presentation"
+                   style="background:#f4f6f3; border-radius:10px; padding:22px;">
+
+                <tr>
+                    <td colspan="2" style="font-size:12px; color:#668078; letter-spacing:2px; padding-bottom:18px; text-transform:uppercase;">
+                        {% if language == "hr" %}
+                            Detalji rezervacije
+                        {% else if language == "de" %}
+                            Reservierungsdetails
+                        {% else %}
+                            Reservation Details
+                        {% endif %}
+                    </td>
+                </tr>
+
+                <tr>
+                    <td style="padding:9px 0; color:#777; font-size:14px;">
+                        {% if language == "hr" %}Dolazak{% else if language == "de" %}Anreise{% else %}Check-in{% endif %}
+                    </td>
+                    <td align="right" style="font-weight:bold; font-size:14px;">
+                        {{ start_date }}
+                    </td>
+                </tr>
+
+                <tr>
+                    <td style="padding:9px 0; color:#777; font-size:14px;">
+                        {% if language == "hr" %}Odlazak{% else if language == "de" %}Abreise{% else %}Check-out{% endif %}
+                    </td>
+                    <td align="right" style="font-weight:bold; font-size:14px;">
+                        {{ end_date }}
+                    </td>
+                </tr>
+
+                <tr>
+                    <td style="padding:9px 0; color:#777; font-size:14px;">
+                        {% if language == "hr" %}Apartman{% else if language == "de" %}Apartment{% else %}Apartment{% endif %}
+                    </td>
+                    <td align="right" style="font-weight:bold; font-size:14px;">
+                        {{ apartment_number }}
+                    </td>
+                </tr>
+
+                <tr>
+                    <td style="padding:9px 0; color:#777; font-size:14px;">
+                        {% if language == "hr" %}Spavaće sobe{% else if language == "de" %}Schlafzimmer{% else %}Bedrooms{% endif %}
+                    </td>
+                    <td align="right" style="font-weight:bold; font-size:14px;">
+                        {{ bedrooms }}
+                    </td>
+                </tr>
+
+                <tr>
+                    <td style="padding:9px 0; color:#777; font-size:14px;">
+                        {% if language == "hr" %}Bračni kreveti{% else if language == "de" %}Doppelbetten{% else %}Double beds{% endif %}
+                    </td>
+                    <td align="right" style="font-weight:bold; font-size:14px;">
+                        {{ double_beds }}
+                    </td>
+                </tr>
+
+                <tr>
+                    <td style="padding:9px 0; color:#777; font-size:14px;">
+                        {% if language == "hr" %}Broj gostiju{% else if language == "de" %}Anzahl der Gäste{% else %}Number of guests{% endif %}
+                    </td>
+                    <td align="right" style="font-weight:bold; font-size:14px;">
+                        {{ guests }}
+                    </td>
+                </tr>
+
+                <tr>
+                    <td colspan="2" style="border-top:1px solid #dce4df; padding-top:18px;"></td>
+                </tr>
+
+                <tr>
+                    <td style="padding:7px 0; color:#777; font-size:14px;">
+                        {% if language == "hr" %}Cijena po noćenju{% else if language == "de" %}Preis pro Nacht{% else %}Price per night{% endif %}
+                    </td>
+                    <td align="right" style="font-size:14px;">
+                        {{ nightly_price }}
+                    </td>
+                </tr>
+
+                <tr>
+                    <td style="padding:12px 0; font-weight:bold; color:#254b45; font-size:16px;">
+                        {% if language == "hr" %}Ukupna cijena{% else if language == "de" %}Gesamtpreis{% else %}Total price{% endif %}
+                    </td>
+                    <td align="right" style="font-weight:bold; color:#254b45; font-size:20px;">
+                        {{ total_price }}
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+
+    <!-- PAYMENT -->
+    <tr>
+        <td style="padding:10px 36px 25px;">
+            <h2 style="font-family:Georgia,serif; font-size:21px; color:#254b45; margin-bottom:12px;">
+                {% if language == "hr" %}
+                    Informacije o plaćanju
+                {% else if language == "de" %}
+                    Zahlungsinformationen
+                {% else %}
+                    Payment Information
+                {% endif %}
+            </h2>
+                                
+            <img src="cid:qr-code" alt="Payment QR code">
+
+            <p style="font-size:14px; line-height:1.7; color:#555;">
+                {% if language == "hr" %}
+                    Za potvrdu rezervacije potrebno je uplatiti akontaciju u iznosu od:
+                {% else if language == "de" %}
+                    Zur Bestätigung Ihrer Reservierung bitten wir Sie, eine Anzahlung in Höhe von
+                    folgendem Betrag zu überweisen:
+                {% else %}
+                    To confirm your reservation, please transfer a deposit of:
+                {% endif %}
+            </p>
+
+            <div style="background:#f4f6f3; border-left:4px solid #c3a875; padding:16px 20px; margin:18px 0;">
+                <div style="font-size:12px; color:#777; text-transform:uppercase; letter-spacing:1px;">
+                    {% if language == "hr" %}Akontacija{% else if language == "de" %}Anzahlung{% else %}Deposit{% endif %}
+                </div>
+                <div style="font-size:25px; font-weight:bold; color:#254b45; margin-top:5px;">
+                    {{ deposit_amount }}
+                </div>
+            </div>
+
+            <p style="font-size:14px; line-height:1.7;">
+                {% if language == "hr" %}
+                    Podaci za uplatu:
+                {% else if language == "de" %}
+                    Bitte verwenden Sie folgende Bankverbindung:
+                {% else %}
+                    Please use the following bank details:
+                {% endif %}
+            </p>
+
+            <table width="100%" cellpadding="0" cellspacing="0" role="presentation"
+                   style="font-size:13px; line-height:2; background:#fafaf8; padding:15px; border-radius:8px;">
+                <tr>
+                    <td style="color:#777;">IBAN</td>
+                    <td align="right" style="font-weight:bold;">HR31 2402 0063 2114 0698 8</td>
+                </tr>
+                <tr>
+                    <td style="color:#777;">SWIFT/BIC</td>
+                    <td align="right" style="font-weight:bold;">ESBCHR22XXX</td>
+                </tr>
+                <tr>
+                    <td style="color:#777;">
+                        {% if language == "hr" %}Banka{% else if language == "de" %}Bank{% else %}Bank{% endif %}
+                    </td>
+                    <td align="right" style="font-weight:bold;">ERSTE &amp; STEIERMÄRKISCHE BANK d.d.</td>
+                </tr>
+            </table>
+
+            <p style="font-size:14px; line-height:1.7; color:#555; margin-top:18px;">
+                {% if language == "hr" %}
+                    Preostali iznos od <strong>{{ remaining_amount }}</strong> plaća se gotovinom prilikom prijave u apartman.
+                {% else if language == "de" %}
+                    Der verbleibende Betrag von <strong>{{ remaining_amount }}</strong> ist bei der Anreise in bar zu bezahlen.
+                {% else %}
+                    The remaining amount of <strong>{{ remaining_amount }}</strong> is payable in cash upon check-in.
+                {% endif %}
+            </p>
+        </td>
+    </tr>
+
+    <!-- INCLUDED -->
+    <tr>
+        <td style="padding:10px 36px 28px;">
+            <h2 style="font-family:Georgia,serif; font-size:21px; color:#254b45;">
+                {% if language == "hr" %}
+                    U cijenu je uključeno
+                {% else if language == "de" %}
+                    Im Preis inbegriffen
+                {% else %}
+                    Included in your stay
+                {% endif %}
+            </h2>
+
+            <table width="100%" cellpadding="0" cellspacing="0" role="presentation"
+                   style="font-size:14px; line-height:2.1; color:#555;">
+                {% if language == "hr" %}
+                    <tr><td>✓</td><td>Korištenje bazena</td></tr>
+                    <tr><td>✓</td><td>Korištenje konobe</td></tr>
+                    <tr><td>✓</td><td>Privatni lučki mol</td></tr>
+                    <tr><td>✓</td><td>Suncobrani i ležaljke</td></tr>
+                    <tr><td>✓</td><td>Bazen sa solarnim tušem</td></tr>
+                    <tr><td>✓</td><td>Nadstrešnica uz bazen (sjenica)</td></tr>
+                    <tr><td>✓</td><td>Parkirna mjesta u privatnom dvorištu</td></tr>
+                    <tr><td>✓</td><td>Korištenje roštilja</td></tr>
+                    <tr><td>✓</td><td>Wi-Fi</td></tr>
+                {% else if language == "de" %}
+                    <tr><td>✓</td><td>Nutzung des Swimmingpools</td></tr>
+                    <tr><td>✓</td><td>Nutzung der Konoba (Taverne)</td></tr>
+                    <tr><td>✓</td><td>Privater Bootsanleger</td></tr>
+                    <tr><td>✓</td><td>Sonnenschirme und Liegestühle</td></tr>
+                    <tr><td>✓</td><td>Swimmingpool mit Solardusche</td></tr>
+                    <tr><td>✓</td><td>Überdachter Sitzbereich am Pool (Sjenica)</td></tr>
+                    <tr><td>✓</td><td>Parkplätze im privaten Innenhof</td></tr>
+                    <tr><td>✓</td><td>Nutzung des Grills</td></tr>
+                    <tr><td>✓</td><td>WLAN</td></tr>
+                {% else %}
+                    <tr><td>✓</td><td>Swimming pool access</td></tr>
+                    <tr><td>✓</td><td>Use of the Konoba (tavern)</td></tr>
+                    <tr><td>✓</td><td>Private harbor jetty</td></tr>
+                    <tr><td>✓</td><td>Sun umbrellas and loungers</td></tr>
+                    <tr><td>✓</td><td>Swimming pool with solar shower</td></tr>
+                    <tr><td>✓</td><td>Covered seating area next to the pool (sjenica)</td></tr>
+                    <tr><td>✓</td><td>Parking spaces in the private courtyard</td></tr>
+                    <tr><td>✓</td><td>Use of the barbecue</td></tr>
+                    <tr><td>✓</td><td>Wi-Fi</td></tr>
+                {% endif %}
+            </table>
+        </td>
+    </tr>
+
+    <!-- CHECK IN / DIRECTIONS -->
+    <tr>
+        <td style="padding:10px 36px 28px;">
+            <h2 style="font-family:Georgia,serif; font-size:21px; color:#254b45;">
+                {% if language == "hr" %}
+                    Dolazak i odlazak
+                {% else if language == "de" %}
+                    An- und Abreise
+                {% else %}
+                    Arrival & Departure
+                {% endif %}
+            </h2>
+
+            <p style="font-size:14px; line-height:1.8; color:#555;">
+                {% if language == "hr" %}
+                    Prijava u apartman moguća je od <strong>16:00</strong>, a odjava je do <strong>09:00</strong>.
+                {% else if language == "de" %}
+                    Der Check-in ist ab <strong>16:00 Uhr</strong> möglich. Der Check-out muss bis <strong>09:00 Uhr</strong> erfolgen.
+                {% else %}
+                    Check-in is available from <strong>16:00</strong>, and check-out is until <strong>09:00</strong>.
+                {% endif %}
+            </p>
+
+            <div style="background:#f4f6f3; border-radius:8px; padding:18px; font-size:14px; line-height:1.8; color:#555;">
+                <strong style="color:#254b45;">
+                    {% if language == "hr" %}
+                        Važne upute za dolazak
+                    {% else if language == "de" %}
+                        Wichtige Anfahrtsinformationen
+                    {% else %}
+                        Important driving instructions
+                    {% endif %}
+                </strong>
+
+                <p>
+                    {% if language == "hr" %}
+                        1. Za navigaciju koristite isključivo Google Maps i upišite <strong>Villa Prgic, 2203, Dvornica</strong>. Nemojte koristiti adresu Kanica 265.
+                    {% else if language == "de" %}
+                        1. Bitte verwenden Sie ausschließlich Google Maps und suchen Sie nach <strong>Villa Prgic, 2203, Dvornica</strong>. Verwenden Sie nicht die Adresse Kanica 265.
+                    {% else %}
+                        1. Please use Google Maps and search for <strong>Villa Prgic, 2203, Dvornica</strong>. Do not navigate using the address Kanica 265.
+                    {% endif %}
+                </p>
+
+                <p>
+                    {% if language == "hr" %}
+                        2. Molimo vozite oprezno tijekom posljednjih 5 km. Vozila koja se penju uzbrdo moraju napraviti mjesta kamionima i traktorima zbog pravila prednosti prolaska.
+                    {% else if language == "de" %}
+                        2. Bitte fahren Sie auf den letzten 5 km besonders vorsichtig. Fahrzeuge, die bergauf fahren, müssen aufgrund der Vorfahrtsregelung LKWs und Traktoren Platz machen.
+                    {% else %}
+                        2. Please drive carefully during the last 5 km. Vehicles travelling uphill must make way for trucks and tractors due to right-of-way rules.
+                    {% endif %}
+                </p>
+            </div>
+        </td>
+    </tr>
+
+    <!-- CANCELLATION -->
+    <tr>
+        <td style="padding:10px 36px 30px;">
+            <h2 style="font-family:Georgia,serif; font-size:21px; color:#254b45;">
+                {% if language == "hr" %}
+                    Uvjeti otkazivanja
+                {% else if language == "de" %}
+                    Stornierungsbedingungen
+                {% else %}
+                    Cancellation Policy
+                {% endif %}
+            </h2>
+
+            <p style="font-size:14px; line-height:1.8; color:#555;">
+                {% if language == "hr" %}
+                    Otkazivanje je besplatno u roku od 14 dana od dana rezervacije.
+                    Nakon tog razdoblja, do 30 dana prije dolaska, naplaćuje se 40% ukupne cijene.
+                    U slučaju otkazivanja unutar 30 dana prije dolaska ili na dan dolaska, naplaćuje se 100%.
+                    Ako akontacija od 40% nije uplaćena, zadržavamo pravo otkazati predrezervaciju i iznajmiti apartman drugom gostu.
+                {% else if language == "de" %}
+                    Eine kostenlose Stornierung ist innerhalb von 14 Tagen nach der Reservierung möglich.
+                    Danach werden bis 30 Tage vor der Anreise 40% des Gesamtpreises berechnet.
+                    Bei einer Stornierung innerhalb von 30 Tagen vor der Anreise oder am Anreisetag werden 100% berechnet.
+                    Wenn die Anzahlung von 40% nicht geleistet wird, behalten wir uns das Recht vor, die Vorreservierung zu stornieren und das Apartment anderweitig zu vermieten.
+                {% else %}
+                    Cancellation is free within 14 days of the reservation.
+                    After that period, cancellations up to 30 days before arrival incur a charge of 40% of the total price.
+                    Cancellations within 30 days of arrival or on the arrival day incur a charge of 100%.
+                    If the 40% deposit is not paid, we reserve the right to cancel the provisional reservation and rent the apartment to someone else.
+                {% endif %}
+            </p>
+        </td>
+    </tr>
+
+    <!-- FOOTER -->
+    <tr>
+        <td style="background:#254b45; padding:30px 36px; color:#ffffff;">
+            <p style="font-family:Georgia,serif; font-size:20px; margin:0 0 12px;">
+                {% if language == "hr" %}
+                    Veselimo se vašem dolasku!
+                {% else if language == "de" %}
+                    Wir freuen uns auf Ihren Besuch!
+                {% else %}
+                    We look forward to welcoming you!
+                {% endif %}
+            </p>
+
+            <p style="font-size:14px; line-height:1.8; color:#e0e8e5;">
+                Mirjana Prgić<br>
+                Villa Prgić<br>
+                Kanica 266, HR-22203 Kanica, Croatia<br>
+                +385 99 846 5478 · +43 660 310 6165<br>
+                <a href="mailto:mirjana.prgic1@gmail.com" style="color:#e2cfaa;">
+                    mirjana.prgic1@gmail.com
+                </a>
+            </p>
+
+            <div style="border-top:1px solid #55756e; margin-top:22px; padding-top:18px; font-size:11px; color:#c4d2ce; line-height:1.7;">
+                Erste &amp; Steiermärkische Bank d.d.<br>
+                IBAN: HR31 2402 0063 2114 0698 8<br>
+                SWIFT: ESBCHR22XXX<br>
+                {% if language == "hr" %}
+                    Nadležni sud: Šibenik
+                {% else if language == "de" %}
+                    Gerichtsstand: Šibenik
+                {% else %}
+                    Place of jurisdiction: Šibenik
+                {% endif %}
+            </div>
+        </td>
+    </tr>
+
+</table>
+
+</td>
+</tr>
+</table>
+
+</body>
+</html>

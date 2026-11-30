@@ -12,6 +12,9 @@ pub enum ApiError {
     #[error("Unauthorized")]
     Unauthorized,
 
+    #[error("Not found")]
+    NotFound,
+
     #[error("BadRequest: {0}")]
     BadRequest(String),
 
@@ -26,6 +29,10 @@ impl IntoResponse for ApiError {
             ApiError::Unauthorized => (
                 StatusCode::UNAUTHORIZED,
                 "Unauthorized for this action".to_string(),
+            ),
+            ApiError::NotFound => (
+                StatusCode::NOT_FOUND,
+                "Unable to find resourece".to_string(),
             ),
             ApiError::BadRequest(e) => (StatusCode::BAD_REQUEST, e),
             ApiError::Session(e) => (StatusCode::INTERNAL_SERVER_ERROR, e.to_string()),

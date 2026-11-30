@@ -14,6 +14,7 @@ pub struct Reservation {
     pub start_date: NaiveDate,
     pub end_date: NaiveDate,
     pub price: u32,
+    pub guests: u8,
     pub status: ReservationStatus,
     pub note: Option<String>,
     pub created_at: DateTime<Utc>,
@@ -26,6 +27,7 @@ pub struct CreateReservation {
     pub guest_email: Email,
     pub guest_phone_number: String,
     pub guest_address: String,
+    pub guests: u8,
     pub start_date: NaiveDate,
     pub end_date: NaiveDate,
     pub note: Option<String>,
@@ -63,4 +65,6 @@ fn default_limit() -> u32 {
 #[derive(Debug, Deserialize)]
 pub struct UpdateReservationStatus {
     pub status: ReservationStatus,
+    #[serde(default)]
+    pub notify_guest: bool,
 }

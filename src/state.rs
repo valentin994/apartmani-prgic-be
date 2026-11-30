@@ -3,11 +3,14 @@ use sqlx::{
     sqlite::{SqliteConnectOptions, SqlitePoolOptions},
 };
 
+use resend_rs::Resend;
+
 use crate::error::ApiError;
 
 #[derive(Clone)]
 pub struct AppState {
     pub db: SqlitePool,
+    pub resend_client: Resend,
 }
 
 impl AppState {
@@ -23,6 +26,9 @@ impl AppState {
             .connect_with(options)
             .await?;
 
-        Ok(Self { db })
+        let resend_api_key = std::env::var("RESEND_API_KEY").expect("Resend api key is not set");
+        let resend_client = Resend::new(&resend_api_key);
+
+        Ok(Self { db, resend_client })
     }
 }
