@@ -21,6 +21,10 @@ jobs:
             cd /root/apartmani-prgic-be
             git fetch origin master
             git reset --hard origin/master
+            kubectl create secret generic apartmani-secrets \
+              --namespace apartmani-prgic-be \
+              --from-literal=RESEND_API_KEY="$RESEND_API_KEY" \
+              --dry-run=client -o yaml | kubectl apply -f -
             kubectl apply -f k8s/deploy.yaml
             SHA=$(git rev-parse --short HEAD)
             docker build -t apartmani-prgic-be:$SHA .
