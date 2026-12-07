@@ -18,6 +18,9 @@ pub enum ApiError {
     #[error("BadRequest: {0}")]
     BadRequest(String),
 
+    #[error("Crypto: {0}")]
+    Crypto(String),
+
     #[error("Session error: {0}")]
     Session(#[from] tower_sessions::session::Error),
 }
@@ -35,6 +38,7 @@ impl IntoResponse for ApiError {
                 "Unable to find resourece".to_string(),
             ),
             ApiError::BadRequest(e) => (StatusCode::BAD_REQUEST, e),
+            ApiError::Crypto(e) => (StatusCode::INTERNAL_SERVER_ERROR, e),
             ApiError::Session(e) => (StatusCode::INTERNAL_SERVER_ERROR, e.to_string()),
         };
         response.into_response()

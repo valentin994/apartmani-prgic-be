@@ -1,5 +1,6 @@
 pub mod admin;
 pub mod apartments;
+pub mod google;
 pub mod reservations;
 use serde::Serialize;
 

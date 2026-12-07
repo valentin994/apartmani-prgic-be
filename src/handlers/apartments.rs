@@ -19,7 +19,7 @@ pub async fn list_apartments(
     Ok(Json(apartments))
 }
 
-pub async fn update_apartment_price(
+pub async fn update_apartment(
     _require_admin: RequireAdmin,
     State(state): State<AppState>,
     Path(id): Path<u16>,
@@ -27,8 +27,9 @@ pub async fn update_apartment_price(
 ) -> Result<Json<Apartment>, ApiError> {
     tracing::info!("Updating apt: {}, with price {}", id, apartment.price);
     let apartment: Apartment =
-        sqlx::query_as("update apartments SET price = COALESCE(?, price) where id = ? returning *")
+        sqlx::query_as("update apartments SET price = COALESCE(?, price), calendar_id = COALESCE(?, calendar_id) where id = ? returning *")
             .bind(apartment.price)
+            .bind(apartment.calendar_id)
             .bind(id)
             .fetch_one(&state.db)
             .await?;
