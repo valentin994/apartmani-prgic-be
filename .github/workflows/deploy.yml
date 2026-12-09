@@ -13,11 +13,15 @@ jobs:
         uses: appleboy/ssh-action@v1
         env:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          GOOGLE_TOKEN_ENCRYPTION_KEY: ${{ secrets.GOOGLE_TOKEN_ENCRYPTION_KEY }}
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REDIRECT_URI: ${{ secrets.GOOGLE_REDIRECT_URI }}
         with:
           host: ${{ secrets.HETZNER_HOST }}
           username: ${{ secrets.HETZNER_USER }}
           key: ${{ secrets.HETZNER_SSH_KEY }}
-          envs: RESEND_API_KEY
+          envs: RESEND_API_KEY,GOOGLE_TOKEN_ENCRYPTION_KEY,GOOGLE_CLIENT_ID,GOOGLE_CLIENT_SECRET,GOOGLE_REDIRECT_URI
           script: |
             set -e
 
@@ -39,6 +43,10 @@ jobs:
             kubectl create secret generic apartmani-secrets \
               --namespace apartmani-prgic-be \
               --from-literal=RESEND_API_KEY="$RESEND_API_KEY" \
+              --from-literal=GOOGLE_TOKEN_ENCRYPTION_KEY="$GOOGLE_TOKEN_ENCRYPTION_KEY" \
+              --from-literal=GOOGLE_CLIENT_ID="$GOOGLE_CLIENT_ID" \
+              --from-literal=GOOGLE_CLIENT_SECRET="$GOOGLE_CLIENT_SECRET" \
+              --from-literal=GOOGLE_REDIRECT_URI="$GOOGLE_REDIRECT_URI" \                                            
               --dry-run=client -o yaml | kubectl apply -f -
 
             echo "Kubernetes Secret updated."
