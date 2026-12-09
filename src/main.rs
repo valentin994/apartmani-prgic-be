@@ -1,4 +1,5 @@
 use prgic_backend::app;
+use prgic_backend::cron;
 use prgic_backend::state::AppState;
 use tower_sessions_sqlx_store::SqliteStore;
 
@@ -14,6 +15,8 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .run(&state.db)
         .await
         .expect("Failed migration");
+
+    tokio::spawn(cron::calendar_sync::run_calendar_sync(state.clone()));
     let listener = tokio::net::TcpListener::bind("0.0.0.0:3000").await?;
     tracing::info!("Listening on {}", listener.local_addr()?);
     axum::serve(listener, app(state, session_store)).await?;

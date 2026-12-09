@@ -1,5 +1,5 @@
 use base64::Engine;
-use chrono::{DateTime, Utc};
+use chrono::{DateTime, FixedOffset, NaiveDate, Utc};
 use serde::{Deserialize, Serialize};
 use sqlx::prelude::FromRow;
 
@@ -61,4 +61,37 @@ pub struct CalendarListEntry {
 pub struct ListGoogleCalendar {
     pub kind: String,
     pub items: Vec<CalendarListEntry>,
+}
+
+#[derive(Debug, Deserialize)]
+pub struct EventDateTime {
+    pub date: Option<NaiveDate>,
+    #[serde(rename = "dateTime")]
+    pub date_time: Option<DateTime<FixedOffset>>,
+}
+
+impl EventDateTime {
+    pub fn as_date(&self) -> Option<NaiveDate> {
+        self.date
+            .or_else(|| self.date_time.map(|dt| dt.date_naive()))
+    }
+}
+
+#[derive(Debug, Deserialize)]
+pub struct CalendarEvent {
+    pub id: String,
+    pub status: String,
+    pub start: EventDateTime,
+    pub end: EventDateTime,
+}
+
+#[derive(Debug, Deserialize)]
+pub struct ListEvents {
+    pub items: Vec<CalendarEvent>,
+}
+
+#[derive(Debug, FromRow, Serialize)]
+pub struct BusyRange {
+    pub start: NaiveDate,
+    pub end: NaiveDate,
 }

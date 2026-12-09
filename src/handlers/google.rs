@@ -1,19 +1,19 @@
 use crate::{
     auth::RequireAdmin,
     dto::google::{
-        CalendarListEntry, GoogleCallbackQuery, ListGoogleCalendar, TokenResponse,
+        BusyRange, CalendarListEntry, GoogleCallbackQuery, ListGoogleCalendar, TokenResponse,
         decode_email_from_id_token,
     },
     error::ApiError,
     services::{
         crypto::{self},
-        google_calendars,
+        google_calendars::{self},
     },
     state::AppState,
 };
 use axum::{
     Json,
-    extract::{Query, State},
+    extract::{Path, Query, State},
     response::Redirect,
 };
 use chrono::TimeDelta;
@@ -95,4 +95,23 @@ pub async fn list_google_calendars(
         .await
         .map_err(|e| ApiError::BadRequest(format!("Invalid calendar response: {e}")))?;
     Ok(Json(resp.items))
+}
+
+pub async fn get_calendar(
+    Path(apartment_id): Path<i64>,
+    State(state): State<AppState>,
+) -> Result<Json<Vec<BusyRange>>, ApiError> {
+    tracing::info!(
+        "Trying to find the available dates for apartment {:?}",
+        apartment_id
+    );
+    let calendar_id: Option<String> =
+        sqlx::query_scalar("SELECT calendar_id from apartments where id = ?")
+            .bind(apartment_id)
+            .fetch_optional(&state.db)
+            .await?
+            .flatten();
+    let calendar_id = calendar_id.ok_or(ApiError::NotFound)?;
+    let ranges = google_calendars::list_busy_ranges(&state, &calendar_id).await?;
+    Ok(Json(ranges))
 }

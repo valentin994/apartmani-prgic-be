@@ -1,6 +1,9 @@
 use crate::{
     auth::RequireAdmin,
-    dto::apartments::{Apartment, UpdateApartment},
+    dto::{
+        apartments::{Apartment, UpdateApartment},
+        google::BusyRange,
+    },
     error::ApiError,
     state::AppState,
 };
@@ -34,4 +37,17 @@ pub async fn update_apartment(
             .fetch_one(&state.db)
             .await?;
     Ok(Json(apartment))
+}
+
+pub async fn apartment_availability(
+    State(state): State<AppState>,
+    Path(id): Path<i64>,
+) -> Result<Json<Vec<BusyRange>>, ApiError> {
+    let blocks: Vec<BusyRange> = sqlx::query_as(
+        "SELECT start_date AS start, end_date AS end FROM external_calendar_events WHERE apartment_id = ?",
+    )
+    .bind(id)
+    .fetch_all(&state.db)
+    .await?;
+    Ok(Json(blocks))
 }
